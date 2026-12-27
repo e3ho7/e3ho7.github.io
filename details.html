@@ -1,3 +1,12 @@
+<style>
+  dialog.project-dialog .dialog-body { grid-template-columns: minmax(0, 1fr); overflow-x: hidden; }
+  dialog.project-dialog .detail-section,
+  dialog.project-dialog .tui,
+  dialog.project-dialog .arch,
+  dialog.project-dialog .tui-panes > * { min-width: 0; max-width: 100%; }
+  dialog.project-dialog .detail-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 680px) { dialog.project-dialog .detail-cols { grid-template-columns: 1fr; } }
+</style>
 <template id="detail-tracelens">
   <div class="detail-section">
     <h3>Purpose</h3>
@@ -145,7 +154,7 @@ WaterfallView, SecurityAudit, Inspector</pre>
           <div class="tui-row"><span class="id">#1a2f</span><span class="m-get">GET</span><span class="s-ok">200</span><span class="tui-dur">42ms</span><span class="host">api.quillstack.dev/v1/session</span></div>
           <div class="tui-row sel"><span class="id">#3c7a</span><span class="m-post">POST</span><span class="s-ok">201</span><span class="tui-dur">118ms</span><span class="host">api.quillstack.dev/v1/auth/login</span></div>
           <div class="tui-row"><span class="id">#4b10</span><span class="m-get">GET</span><span class="s-ok">200</span><span class="tui-dur">64ms</span><span class="host">cdn.quillstack.dev/assets/index-C7xK2m.js</span></div>
-          <div class="tui-row"><span id="row-5d22" class="id">#5d22</span><span class="m-patch">PATCH</span><span class="s-ok">200</span><span class="tui-dur">96ms</span><span class="host">api.quillstack.dev/v1/notes/note_8f2c</span></div>
+          <div class="tui-row"><span class="id">#5d22</span><span class="m-patch">PATCH</span><span class="s-ok">200</span><span class="tui-dur">96ms</span><span class="host">api.quillstack.dev/v1/notes/note_8f2c</span></div>
           <div class="tui-row"><span class="id">#6e41</span><span class="m-get">GET</span><span class="s-warn">401</span><span class="tui-dur">31ms</span><span class="host">api.quillstack.dev/v1/users/me</span></div>
         </div>
         <div class="tui-insp">
