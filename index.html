@@ -1,10 +1,23 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>e3ho7 · Security Automation &amp; Tooling Developer</title>
-<meta name="theme-color" content="#f7f4ee">
+<meta name="description" content="e3ho7 (İdris) — güvenlik otomasyonu ve araç geliştirme. TraceLens HAR analiz aracı ve WireVeil MITM proxy projeleri.">
+<meta name="theme-color" id="themeColor" content="#f7f4ee">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://e3ho7.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="e3ho7">
+<meta property="og:url" content="https://e3ho7.github.io/">
+<meta property="og:title" content="e3ho7 · Security Automation &amp; Tooling Developer">
+<meta property="og:description" content="e3ho7 (İdris) — güvenlik otomasyonu ve araç geliştirme. TraceLens HAR analiz aracı ve WireVeil MITM proxy projeleri.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="e3ho7 · Security Automation &amp; Tooling Developer">
+<meta name="twitter:description" content="e3ho7 (İdris) — güvenlik otomasyonu ve araç geliştirme. TraceLens HAR analiz aracı ve WireVeil MITM proxy projeleri.">
+<script>document.documentElement.classList.remove('no-js');</script>
 <style>
   :root {
     --bg: #f7f4ee;
@@ -137,18 +150,6 @@
   h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); letter-spacing: -.03em; margin: 0 0 6px; font-weight: 800; }
   .sec-sub { color: var(--muted); margin: 0; }
 
-  /* hakkımda */
-  .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: start; }
-  @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
-  .about-text p { margin: 0 0 14px; font-size: 1.06rem; color: var(--text); }
-  .about-text p:last-child { margin-bottom: 0; }
-  .facts {
-    display: grid; gap: 12px; padding: 20px; border-radius: 18px;
-    background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
-  }
-  .fact small { display: block; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
-  .fact strong { font-weight: 600; }
-
   /* projeler */
   .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
@@ -219,6 +220,7 @@
   /* ---- açılış animasyonu ---- */
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
   .reveal.in { opacity: 1; transform: none; }
+  .no-js .reveal { opacity: 1; transform: none; }
   .hero .reveal:nth-child(1) { transition-delay: .05s; }
   .hero .reveal:nth-child(2) { transition-delay: .14s; }
   .hero .reveal:nth-child(3) { transition-delay: .23s; }
@@ -320,7 +322,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         e3ho7@proton.me
       </a>
-      <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+      <a href="https://github.com/e3ho7" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.35 1.08 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
         GitHub
       </a>
@@ -342,10 +344,14 @@
   const saved = localStorage.getItem('idris.theme');
   const dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   root.classList.toggle('dark', dark);
+  const themeColor = document.getElementById('themeColor');
+  const syncThemeColor = () => { themeColor.content = root.classList.contains('dark') ? '#111014' : '#f7f4ee'; };
+  syncThemeColor();
   document.getElementById('themeBtn').addEventListener('click', () => {
     const now = !root.classList.contains('dark');
     root.classList.toggle('dark', now);
     localStorage.setItem('idris.theme', now ? 'dark' : 'light');
+    syncThemeColor();
   });
 
   // mobil menü
