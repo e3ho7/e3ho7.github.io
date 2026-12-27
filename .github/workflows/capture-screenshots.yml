@@ -1,0 +1,31 @@
+name: Capture project screenshots
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-screenshots.yml'
+      - 'scripts/capture.mjs'
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Playwright Chromium
+        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Capture screenshots
+        run: node scripts/capture.mjs
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/tracelens-landing.jpg assets/tracelens-audit.jpg
+          git diff --cached --quiet || git commit -m "chore: capture TraceLens screenshots from live demo"
+          git push
