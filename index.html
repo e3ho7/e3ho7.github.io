@@ -26,10 +26,17 @@
 (function () {
   var d = document.documentElement;
   d.classList.remove('no-js');
+  var paramLang = null;
+  try { paramLang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
   var saved = null;
   try { saved = localStorage.getItem('e3ho7.lang'); } catch (e) {}
-  var lang = (saved === 'tr' || saved === 'en') ? saved : 'en';
-  if (saved !== 'tr' && saved !== 'en') {
+  var lang = 'en';
+  if (paramLang === 'tr' || paramLang === 'en') {
+    lang = paramLang;
+    try { localStorage.setItem('e3ho7.lang', lang); } catch (e) {}
+  } else if (saved === 'tr' || saved === 'en') {
+    lang = saved;
+  } else {
     var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
     for (var i = 0; i < prefs.length; i++) {
       var code = String(prefs[i] || '').toLowerCase();
@@ -102,8 +109,8 @@
     <div class="about-grid">
       <div class="about-copy reveal">
         <p data-i18n="about.p1">I am an independent developer. My focus is the overlap of <strong>software engineering, security, and automation</strong>: traffic analysis, proxy tooling, and scripts that turn manual steps into repeatable ones.</p>
-        <p data-i18n="about.p2">I take a practical approach. I start from a real problem, design the smallest architecture that solves it, then test and harden it. Both projects below come from workflows I wanted to be simpler.</p>
-        <p data-i18n="about.p3">I build and maintain these tools in the open. Each repository documents what the tool does, how to build it, and where its limits are.</p>
+        <p data-i18n="about.p2">I start from a real problem, design the smallest architecture that solves it, then test and harden it.</p>
+        <p data-i18n="about.p3">Both projects below come from workflows I wanted to be simpler. Their repositories include build steps, usage notes, and known limits.</p>
       </div>
       <div class="focus-panel reveal">
         <h3 data-i18n="about.focus">Focus areas</h3>
