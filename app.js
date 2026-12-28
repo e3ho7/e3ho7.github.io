@@ -12,16 +12,21 @@
     return fallback != null ? fallback : '';
   }
 
+  function translateScope(scope) {
+    scope.querySelectorAll('[data-i18n]').forEach((el) => { el.innerHTML = t(el.dataset.i18n, el.innerHTML); });
+    scope.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria, el.getAttribute('aria-label'))); });
+    scope.querySelectorAll('[data-i18n-title]').forEach((el) => { el.setAttribute('title', t(el.dataset.i18nTitle, el.getAttribute('title'))); });
+    scope.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.setAttribute('alt', t(el.dataset.i18nAlt, el.getAttribute('alt'))); });
+  }
+
   function applyLanguage(lang, persist) {
     currentLang = lang === 'tr' ? 'tr' : 'en';
     root.lang = currentLang;
     if (persist) localStorage.setItem('e3ho7.lang', currentLang);
     document.title = t('meta.title', document.title);
     if (metaDesc) metaDesc.setAttribute('content', t('meta.desc', metaDesc.getAttribute('content')));
-    document.querySelectorAll('[data-i18n]').forEach((el) => { el.innerHTML = t(el.dataset.i18n, el.innerHTML); });
-    document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria, el.getAttribute('aria-label'))); });
-    document.querySelectorAll('[data-i18n-title]').forEach((el) => { el.setAttribute('title', t(el.dataset.i18nTitle, el.getAttribute('title'))); });
-    document.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.setAttribute('alt', t(el.dataset.i18nAlt, el.getAttribute('alt'))); });
+    translateScope(document);
+    document.querySelectorAll('template').forEach((tpl) => translateScope(tpl.content));
     document.querySelectorAll('.lang-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang)));
     if (langSwitch) langSwitch.setAttribute('data-lang', currentLang);
     syncMenuLabel();
