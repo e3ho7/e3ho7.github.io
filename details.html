@@ -9,42 +9,42 @@
 </style>
 <template id="detail-tracelens">
   <div class="detail-section">
-    <h3>Purpose</h3>
-    <p>TraceLens turns a HAR export into a clear local view of every request, and runs a client-side security audit on it. Files stay in the browser: there is no backend, no account, and no telemetry.</p>
+    <h3 data-i18n="tl.purpose.h">Purpose</h3>
+    <p data-i18n="tl.purpose.p">TraceLens turns a HAR export into a clear local view of every request, and runs a client-side security audit on it. Files stay in the browser: there is no backend, no account, and no telemetry.</p>
   </div>
   <div class="detail-section">
-    <h3>Problem solved</h3>
-    <p>HAR files are large and hard to read. Sensitive tokens sit in headers, bodies and query strings, and most analyzers need an upload or a heavy desktop tool. TraceLens parses the file in the tab and points to the risky requests first.</p>
+    <h3 data-i18n="tl.problem.h">Problem solved</h3>
+    <p data-i18n="tl.problem.p">HAR files are large and hard to read. Sensitive tokens sit in headers, bodies and query strings, and most analyzers need an upload or a heavy desktop tool. TraceLens parses the file in the tab and points to the risky requests first.</p>
   </div>
   <div class="detail-cols">
     <div class="detail-section">
-      <h3>Key features</h3>
+      <h3 data-i18n="tl.features.h">Key features</h3>
       <ul class="feature-list">
-        <li><strong>Load:</strong> drag and drop or browse for <code>.har</code> or <code>.json</code> files up to 50 MB, or load the built-in 15-request vulnerable sample capture.</li>
-        <li><strong>Overview:</strong> total requests, failed requests, total size and load time.</li>
-        <li><strong>Request table:</strong> method and status badges, host and path, resource type, size, duration and timing bars.</li>
-        <li><strong>Filtering:</strong> search, method and status filters, plus a findings-only switch.</li>
-        <li><strong>Waterfall:</strong> DNS, connect and SSL, wait and TTFB, and receive segments.</li>
-        <li><strong>Inspector:</strong> Headers, Payload and Query, Response, and Security tabs.</li>
-        <li><strong>Report export:</strong> one-click Markdown and JSON.</li>
-        <li><strong>Keyboard:</strong> <code>/</code> focuses search, <code>Escape</code> closes the inspector.</li>
+        <li data-i18n="tl.f1"><strong>Load:</strong> drag and drop or browse for <code>.har</code> or <code>.json</code> files up to 50 MB, or load the built-in 15-request vulnerable sample capture.</li>
+        <li data-i18n="tl.f2"><strong>Overview:</strong> total requests, failed requests, total size and load time.</li>
+        <li data-i18n="tl.f3"><strong>Request table:</strong> method and status badges, host and path, resource type, size, duration and timing bars.</li>
+        <li data-i18n="tl.f4"><strong>Filtering:</strong> search, method and status filters, plus a findings-only switch.</li>
+        <li data-i18n="tl.f5"><strong>Waterfall:</strong> DNS, connect and SSL, wait and TTFB, and receive segments.</li>
+        <li data-i18n="tl.f6"><strong>Inspector:</strong> Headers, Payload and Query, Response, and Security tabs.</li>
+        <li data-i18n="tl.f7"><strong>Report export:</strong> one-click Markdown and JSON.</li>
+        <li data-i18n="tl.f8"><strong>Keyboard:</strong> <code>/</code> focuses search, <code>Escape</code> closes the inspector.</li>
       </ul>
     </div>
     <div class="detail-section">
-      <h3>Security audit rules</h3>
+      <h3 data-i18n="tl.rules.h">Security audit rules</h3>
       <ul class="feature-list">
-        <li><strong>Exposed secrets and API keys</strong> (Critical): high-confidence tokens in bodies and URLs, sensitive JSON fields and query parameters. Evidence is masked.</li>
-        <li><strong>Misconfigured CORS</strong> (High): wildcard origin with credentials, or wildcard origin on authenticated requests.</li>
-        <li><strong>Unencrypted sensitive traffic</strong> (High): HTTP requests carrying authorization, cookies or login payloads.</li>
-        <li><strong>Missing security headers</strong> (Medium/Low): HSTS, CSP, X-Content-Type-Options and X-Frame-Options on HTTPS document and API responses.</li>
-        <li><strong>Insecure cookies</strong> (Medium): Set-Cookie headers missing HttpOnly, Secure or SameSite.</li>
-        <li><strong>Information disclosure</strong> (Low): versioned Server headers, X-Powered-By and stack traces in 5xx responses.</li>
+        <li data-i18n="tl.r1"><strong>Exposed secrets and API keys</strong> (Critical): high-confidence tokens in bodies and URLs, sensitive JSON fields and query parameters. Evidence is masked.</li>
+        <li data-i18n="tl.r2"><strong>Misconfigured CORS</strong> (High): wildcard origin with credentials, or wildcard origin on authenticated requests.</li>
+        <li data-i18n="tl.r3"><strong>Unencrypted sensitive traffic</strong> (High): HTTP requests carrying authorization, cookies or login payloads.</li>
+        <li data-i18n="tl.r4"><strong>Missing security headers</strong> (Medium/Low): HSTS, CSP, X-Content-Type-Options and X-Frame-Options on HTTPS document and API responses.</li>
+        <li data-i18n="tl.r5"><strong>Insecure cookies</strong> (Medium): Set-Cookie headers missing HttpOnly, Secure or SameSite.</li>
+        <li data-i18n="tl.r6"><strong>Information disclosure</strong> (Low): versioned Server headers, X-Powered-By and stack traces in 5xx responses.</li>
       </ul>
-      <p style="margin-top:12px">The score starts at 100 and subtracts a fixed weight per unique finding: Critical 30, High 15, Medium 6, Low 2.</p>
+      <p style="margin-top:12px" data-i18n="tl.score">The score starts at 100 and subtracts a fixed weight per unique finding: Critical 30, High 15, Medium 6, Low 2.</p>
     </div>
   </div>
   <div class="detail-section">
-    <h3>Technical architecture</h3>
+    <h3 data-i18n="tl.arch.h">Technical architecture</h3>
     <pre class="arch">HAR file
   |
   v
@@ -57,72 +57,72 @@ harParser.ts -> TrafficEntry[] + TrafficSummary
   v
 React views: Landing, Workspace, RequestTable,
 WaterfallView, SecurityAudit, Inspector</pre>
-    <p style="margin-top:10px">All work happens in the browser. Parsing, filtering, scoring and export are pure TypeScript utilities; the UI is a small set of React views. No network request is made after the page loads.</p>
+    <p style="margin-top:10px" data-i18n="tl.arch.p">All work happens in the browser. Parsing, filtering, scoring and export are pure TypeScript utilities; the UI is a small set of React views. No network request is made after the page loads.</p>
   </div>
   <div class="detail-section">
-    <h3>Tech stack</h3>
+    <h3 data-i18n="tl.stack.h">Tech stack</h3>
     <div class="chips"><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">lucide-react</span></div>
   </div>
   <div class="detail-section">
-    <h3>Visual preview</h3>
-    <p>Screenshots from the live demo. The second one is the built-in sample capture after it is loaded.</p>
+    <h3 data-i18n="tl.preview.h">Visual preview</h3>
+    <p data-i18n="tl.preview.p">Screenshots from the live demo. The second one is the built-in sample capture after it is loaded.</p>
     <div class="shot-grid">
       <figure class="detail-shot">
-        <img src="assets/tracelens-landing.jpg" alt="TraceLens landing page with the HAR dropzone and sample traffic option" width="1280" height="800" loading="lazy">
-        <figcaption>Landing: drop a HAR file or load the built-in sample capture.</figcaption>
+        <img src="assets/tracelens-landing.jpg" alt="TraceLens landing page with the HAR dropzone and sample traffic option" data-i18n-alt="tl.alt1" width="1280" height="800" loading="lazy">
+        <figcaption data-i18n="tl.fig1">Landing: drop a HAR file or load the built-in sample capture.</figcaption>
       </figure>
       <figure class="detail-shot">
-        <img src="assets/tracelens-audit.jpg" alt="TraceLens security audit view after loading the sample capture, listing critical findings with masked evidence and a one-line fix" width="1280" height="800" loading="lazy">
-        <figcaption>Sample capture loaded: security audit with findings sorted by severity.</figcaption>
+        <img src="assets/tracelens-audit.jpg" alt="TraceLens security audit view after loading the sample capture, listing critical findings with masked evidence and a one-line fix" data-i18n-alt="tl.alt2" width="1280" height="800" loading="lazy">
+        <figcaption data-i18n="tl.fig2">Sample capture loaded: security audit with findings sorted by severity.</figcaption>
       </figure>
     </div>
   </div>
   <div class="detail-links">
-    <a class="btn primary" href="https://e3ho7.github.io/tracelens/" target="_blank" rel="noopener noreferrer">Live Demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    <a class="btn" href="https://github.com/e3ho7/tracelens" target="_blank" rel="noopener noreferrer">GitHub Repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a class="btn primary" href="https://e3ho7.github.io/tracelens/" target="_blank" rel="noopener noreferrer"><span data-i18n="tl.demo">Live Demo</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a class="btn" href="https://github.com/e3ho7/tracelens" target="_blank" rel="noopener noreferrer"><span data-i18n="common.repo">GitHub Repository</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   </div>
 </template>
 
 <template id="detail-wireveil">
   <div class="detail-section">
-    <h3>Purpose</h3>
-    <p>WireVeil is a fast, lightweight, keyboard-driven terminal MITM HTTP/HTTPS proxy written in Go. It is a minimalist alternative to Burp Suite and mitmproxy for developers who prefer the terminal.</p>
+    <h3 data-i18n="wv.purpose.h">Purpose</h3>
+    <p data-i18n="wv.purpose.p">WireVeil is a fast, lightweight, keyboard-driven terminal MITM HTTP/HTTPS proxy written in Go. It is a minimalist alternative to Burp Suite and mitmproxy for developers who prefer the terminal.</p>
   </div>
   <div class="detail-section">
-    <h3>Problem solved</h3>
-    <p>GUI proxies are heavy when all you need is to inspect, edit or replay a few requests. WireVeil runs in the terminal, supports a headless mode for scripts and CI, and exports HAR 1.2 captures that can be analyzed directly in TraceLens.</p>
+    <h3 data-i18n="wv.problem.h">Problem solved</h3>
+    <p data-i18n="wv.problem.p">GUI proxies are heavy when all you need is to inspect, edit or replay a few requests. WireVeil runs in the terminal, supports a headless mode for scripts and CI, and exports HAR 1.2 captures that can be analyzed directly in TraceLens.</p>
   </div>
   <div class="detail-cols">
     <div class="detail-section">
-      <h3>Key features</h3>
+      <h3 data-i18n="wv.features.h">Key features</h3>
       <ul class="feature-list">
-        <li><strong>TLS interception:</strong> on-the-fly with a local root CA and a thread-safe LRU leaf certificate cache.</li>
-        <li><strong>Full capture:</strong> method, URL, status, duration, headers and bodies up to 2 MB.</li>
-        <li><strong>Interactive TUI:</strong> live traffic list, request/response inspector, filtering and scrolling.</li>
-        <li><strong>Live intercept:</strong> pause, forward or drop requests.</li>
-        <li><strong>Replay and diff:</strong> replay a request and compare two responses.</li>
-        <li><strong>HAR 1.2 export:</strong> for browser DevTools and HAR analyzers such as TraceLens.</li>
-        <li><strong>Headless mode:</strong> run without the TUI for scripts and CI.</li>
-        <li><strong>Pure Go build:</strong> no CGO.</li>
+        <li data-i18n="wv.f1"><strong>TLS interception:</strong> on-the-fly with a local root CA and a thread-safe LRU leaf certificate cache.</li>
+        <li data-i18n="wv.f2"><strong>Full capture:</strong> method, URL, status, duration, headers and bodies up to 2 MB.</li>
+        <li data-i18n="wv.f3"><strong>Interactive TUI:</strong> live traffic list, request/response inspector, filtering and scrolling.</li>
+        <li data-i18n="wv.f4"><strong>Live intercept:</strong> pause, forward or drop requests.</li>
+        <li data-i18n="wv.f5"><strong>Replay and diff:</strong> replay a request and compare two responses.</li>
+        <li data-i18n="wv.f6"><strong>HAR 1.2 export:</strong> for browser DevTools and HAR analyzers such as TraceLens.</li>
+        <li data-i18n="wv.f7"><strong>Headless mode:</strong> run without the TUI for scripts and CI.</li>
+        <li data-i18n="wv.f8"><strong>Pure Go build:</strong> no CGO.</li>
       </ul>
     </div>
     <div class="detail-section">
-      <h3>Keybindings</h3>
+      <h3 data-i18n="wv.keys.h">Keybindings</h3>
       <ul class="feature-list">
-        <li><strong>j / k</strong> move selection</li>
-        <li><strong>/</strong> filter by host, path, method or status</li>
-        <li><strong>Tab</strong> switch inspector tab (Request / Response)</li>
-        <li><strong>i</strong> toggle intercept mode, <strong>f</strong> forward, <strong>d</strong> drop</li>
-        <li><strong>r</strong> replay selected request</li>
-        <li><strong>m</strong> mark as diff base, <strong>v</strong> open response diff</li>
-        <li><strong>e</strong> export captured traffic to HAR</li>
-        <li><strong>c</strong> clear capture, <strong>q</strong> quit</li>
+        <li data-i18n="wv.k1"><strong>j / k</strong> move selection</li>
+        <li data-i18n="wv.k2"><strong>/</strong> filter by host, path, method or status</li>
+        <li data-i18n="wv.k3"><strong>Tab</strong> switch inspector tab (Request / Response)</li>
+        <li data-i18n="wv.k4"><strong>i</strong> toggle intercept mode, <strong>f</strong> forward, <strong>d</strong> drop</li>
+        <li data-i18n="wv.k5"><strong>r</strong> replay selected request</li>
+        <li data-i18n="wv.k6"><strong>m</strong> mark as diff base, <strong>v</strong> open response diff</li>
+        <li data-i18n="wv.k7"><strong>e</strong> export captured traffic to HAR</li>
+        <li data-i18n="wv.k8"><strong>c</strong> clear capture, <strong>q</strong> quit</li>
       </ul>
-      <p style="margin-top:12px">On first run WireVeil generates a root CA. Add <code>ca.crt</code> to your system or tool trust store to intercept HTTPS.</p>
+      <p style="margin-top:12px" data-i18n="wv.ca">On first run WireVeil generates a root CA. Add <code>ca.crt</code> to your system or tool trust store to intercept HTTPS.</p>
     </div>
   </div>
   <div class="detail-section">
-    <h3>Technical architecture</h3>
+    <h3 data-i18n="wv.arch.h">Technical architecture</h3>
     <pre class="arch">+-----------+        +----------------+        +------------------+
 |  Browser  | -----> |  WireVeil      | -----> |  Upstream Server |
 |  / Client | <----- |  MITM Proxy    | <----- |                  |
@@ -138,16 +138,16 @@ WaterfallView, SecurityAudit, Inspector</pre>
                      +-------------+
                      |  TUI / HAR  |
                      +-------------+</pre>
-    <p style="margin-top:10px">The proxy core handles plain HTTP and HTTPS CONNECT tunneling. For HTTPS, it completes a TLS handshake with the client using a leaf certificate signed by the local root CA, then forwards the request over TLS to the upstream server. Captured transactions go into a thread-safe ring buffer and are broadcast on a channel for the TUI.</p>
+    <p style="margin-top:10px" data-i18n="wv.arch.p">The proxy core handles plain HTTP and HTTPS CONNECT tunneling. For HTTPS, it completes a TLS handshake with the client using a leaf certificate signed by the local root CA, then forwards the request over TLS to the upstream server. Captured transactions go into a thread-safe ring buffer and are broadcast on a channel for the TUI.</p>
   </div>
   <div class="detail-section">
-    <h3>Tech stack</h3>
+    <h3 data-i18n="wv.stack.h">Tech stack</h3>
     <div class="chips"><span class="chip">Go</span><span class="chip">Bubble Tea</span><span class="chip">Lip Gloss</span><span class="chip">Bubbles</span><span class="chip">HAR 1.2</span></div>
   </div>
   <div class="detail-section">
-    <h3>Visual preview</h3>
-    <p>Terminal interface preview: live traffic list with the request inspector open.</p>
-    <div class="tui" role="img" aria-label="WireVeil terminal interface preview with traffic list and request inspector">
+    <h3 data-i18n="wv.preview.h">Visual preview</h3>
+    <p data-i18n="wv.preview.p">Terminal interface preview: live traffic list with the request inspector open.</p>
+    <div class="tui" role="img" aria-label="WireVeil terminal interface preview with traffic list and request inspector" data-i18n-aria="wv.tuiAria">
       <div class="tui-bar"><b>WireVeil</b><span class="dim">:8080</span><span class="dim">captured=5</span><span class="dim">diff base=#1a2f</span><span class="tui-hint">j/k move  / filter  tab switch  r replay  c clear  q quit</span></div>
       <div class="tui-panes">
         <div class="tui-list">
@@ -176,7 +176,7 @@ Body:
     </div>
   </div>
   <div class="detail-links">
-    <a class="btn primary" href="https://github.com/e3ho7/wireveil" target="_blank" rel="noopener noreferrer">GitHub Repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    <a class="btn" href="https://e3ho7.github.io/tracelens/" target="_blank" rel="noopener noreferrer">Analyze HAR in TraceLens <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a class="btn primary" href="https://github.com/e3ho7/wireveil" target="_blank" rel="noopener noreferrer"><span data-i18n="common.repo">GitHub Repository</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a class="btn" href="https://e3ho7.github.io/tracelens/" target="_blank" rel="noopener noreferrer"><span data-i18n="wv.analyze">Analyze HAR in TraceLens</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   </div>
 </template>
