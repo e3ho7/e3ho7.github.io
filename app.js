@@ -39,8 +39,17 @@
     }
     return 'en';
   }
+  const urlLang = (() => { try { return new URLSearchParams(location.search).get('lang'); } catch (e) { return null; } })();
   const savedLang = localStorage.getItem('e3ho7.lang');
-  let currentLang = (savedLang === 'tr' || savedLang === 'en') ? savedLang : detectLang();
+  let currentLang;
+  if (urlLang === 'tr' || urlLang === 'en') {
+    currentLang = urlLang;
+    try { localStorage.setItem('e3ho7.lang', currentLang); } catch (e) {}
+  } else if (savedLang === 'tr' || savedLang === 'en') {
+    currentLang = savedLang;
+  } else {
+    currentLang = detectLang();
+  }
 
   function t(key, fallback) {
     const extra = UI_EXTRA[currentLang] || {};
@@ -69,6 +78,13 @@
     document.querySelectorAll('template').forEach((tpl) => translateScope(tpl.content));
     document.querySelectorAll('.lang-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang)));
     if (langSwitch) langSwitch.setAttribute('data-lang', currentLang);
+    if (persist) {
+      try {
+        const u = new URL(location.href);
+        u.searchParams.set('lang', currentLang);
+        history.replaceState(null, '', u);
+      } catch (e) {}
+    }
     syncMenuLabel();
     updateDialogMeta();
     renderRepoMeta();
@@ -84,8 +100,13 @@
   }
 
   // ---- theme ----
-  const saved = localStorage.getItem('e3ho7.theme');
-  const light = saved === 'light';
+  const savedTheme = localStorage.getItem('e3ho7.theme');
+  let light;
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    light = savedTheme === 'light';
+  } else {
+    light = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+  }
   root.classList.toggle('light', light);
   const themeBtn = document.getElementById('themeBtn');
   const themeColor = document.getElementById('themeColor');
@@ -101,6 +122,16 @@
     themeBtn.classList.add('pop');
   });
   themeBtn.addEventListener('animationend', () => themeBtn.classList.remove('pop'));
+  const themeMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  if (themeMql) {
+    const onSystemTheme = () => {
+      if (localStorage.getItem('e3ho7.theme')) return;
+      root.classList.toggle('light', themeMql.matches);
+      syncThemeColor();
+    };
+    if (typeof themeMql.addEventListener === 'function') themeMql.addEventListener('change', onSystemTheme);
+    else if (typeof themeMql.addListener === 'function') themeMql.addListener(onSystemTheme);
+  }
 
   // ---- mobile menu ----
   const navRight = document.getElementById('navRight');
