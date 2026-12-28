@@ -3,7 +3,17 @@
   const root = document.documentElement;
   const langSwitch = document.getElementById('langSwitch');
   const metaDesc = document.querySelector('meta[name="description"]');
-  let currentLang = localStorage.getItem('e3ho7.lang') === 'tr' ? 'tr' : 'en';
+  function detectLang() {
+    const prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (const p of prefs) {
+      const code = String(p || '').toLowerCase();
+      if (code === 'tr' || code.startsWith('tr-')) return 'tr';
+      if (code === 'en' || code.startsWith('en-')) return 'en';
+    }
+    return 'en';
+  }
+  const savedLang = localStorage.getItem('e3ho7.lang');
+  let currentLang = (savedLang === 'tr' || savedLang === 'en') ? savedLang : detectLang();
 
   function t(key, fallback) {
     const dict = I18N[currentLang] || {};
@@ -195,3 +205,4 @@
   applyLanguage(currentLang, false);
   const detailsReady = window.__detailsReady || Promise.resolve();
   detailsReady.then(() => applyLanguage(currentLang, false));
+}
