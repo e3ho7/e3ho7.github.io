@@ -6,7 +6,7 @@
       'nav.top': 'Back to top', 'contact.copy': 'Copy email', 'contact.copied': 'Copied',
       'card.metaTL': 'Open source · TypeScript', 'card.metaWV': 'Open source · Go',
       'workflow.h': 'Workflow',
-      'workflow.sub': 'How the two tools connect, from a real capture to an audit.',
+      'workflow.sub': 'From traffic capture to security audit: how the two tools work together.',
       'workflow.s1': 'Capture the traffic',
       'workflow.d1': 'WireVeil records HTTP/HTTPS requests in the terminal as you browse, then exports them as HAR 1.2.',
       'workflow.s2': 'Read it in the browser',
@@ -18,7 +18,7 @@
       'nav.top': 'Yukarı dön', 'contact.copy': 'E-postayı kopyala', 'contact.copied': 'Kopyalandı',
       'card.metaTL': 'Açık kaynak · TypeScript', 'card.metaWV': 'Açık kaynak · Go',
       'workflow.h': 'İş Akışı',
-      'workflow.sub': 'İki aracın gerçek bir yakalamadan denetime nasıl bağlandığı.',
+      'workflow.sub': 'Trafiği yakalamadan güvenlik denetimine: iki araç birlikte nasıl çalışır?',
       'workflow.s1': 'Trafiği yakala',
       'workflow.d1': 'WireVeil, gezinirken HTTP/HTTPS isteklerini terminalde kaydeder ve HAR 1.2 olarak dışa aktarır.',
       'workflow.s2': 'Tarayıcıda oku',
@@ -158,6 +158,21 @@
   document.addEventListener('click', closeMenu);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
+  // ---- relocate nav controls into mobile menu ----
+  const navControls = document.getElementById('navControls');
+  const navLinks = document.getElementById('navLinks');
+  function layoutNavControls() {
+    if (!navControls || !navLinks || !navRight || !menuBtn) return;
+    const mobile = window.matchMedia('(max-width: 720px)').matches;
+    if (mobile) {
+      if (navControls.parentElement !== navLinks) navLinks.appendChild(navControls);
+    } else {
+      if (navControls.parentElement !== navRight) navRight.insertBefore(navControls, menuBtn);
+    }
+  }
+  layoutNavControls();
+  window.addEventListener('resize', layoutNavControls);
+
   // ---- header state ----
   const header = document.querySelector('header');
   const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
@@ -206,21 +221,23 @@
   }
 
   // ---- copy email ----
-  const copyBtn = document.getElementById('copyEmail');
-  if (copyBtn) {
-    const copyLabel = document.getElementById('copyEmailLabel');
-    const copyStatus = document.getElementById('copyStatus');
+  document.querySelectorAll('.copy-btn').forEach((copyBtn) => {
+    const copyLabel = copyBtn.querySelector('.copy-label');
+    const iconEl = copyBtn.querySelector('svg');
+    const originalIcon = iconEl ? iconEl.outerHTML : '';
+    const checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
     let copyTimer = null;
     const showCopied = () => {
       copyBtn.classList.add('copied');
+      if (iconEl) iconEl.outerHTML = checkIcon;
       const msg = t('contact.copied', 'Copied');
       if (copyLabel) copyLabel.textContent = msg;
-      if (copyStatus) copyStatus.textContent = msg;
       clearTimeout(copyTimer);
       copyTimer = setTimeout(() => {
         copyBtn.classList.remove('copied');
+        const restored = copyBtn.querySelector('svg');
+        if (restored) restored.outerHTML = originalIcon;
         if (copyLabel) copyLabel.textContent = t('contact.copy', 'Copy email');
-        if (copyStatus) copyStatus.textContent = '';
       }, 2000);
     };
     copyBtn.addEventListener('click', async () => {
@@ -242,7 +259,7 @@
       }
       if (ok) showCopied();
     });
-  }
+  });
 
   // ---- scroll reveal ----
   const items = document.querySelectorAll('.reveal');
@@ -255,6 +272,19 @@
     items.forEach((el) => io.observe(el));
   } else {
     items.forEach((el) => el.classList.add('in'));
+  }
+
+  // ---- terminal flow reveal ----
+  document.querySelectorAll('.tui').forEach((tui) => tui.classList.add('tui-pending'));
+  if ('IntersectionObserver' in window) {
+    const tio = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('tui-in'); entry.target.classList.remove('tui-pending'); tio.unobserve(entry.target); }
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -20px 0px' });
+    document.querySelectorAll('.tui').forEach((el) => tio.observe(el));
+  } else {
+    document.querySelectorAll('.tui').forEach((el) => { el.classList.remove('tui-pending'); el.classList.add('tui-in'); });
   }
 
   // ---- project details ----
@@ -312,6 +342,7 @@
   });
 
   // ---- live GitHub repo metadata (static fallback stays on failure) ----
+  function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   const repoMeta = {};
   function renderRepoMeta() {
     const locale = currentLang === 'tr' ? 'tr-TR' : 'en-US';
@@ -320,14 +351,17 @@
       if (!repo) return;
       const parts = [];
       const lic = repo.license && (repo.license.spdx_id || repo.license.name);
-      if (lic && lic !== 'NOASSERTION') parts.push(lic);
-      if (repo.language) parts.push(repo.language);
-      if (typeof repo.stargazers_count === 'number') parts.push('★ ' + repo.stargazers_count);
+      if (lic && lic !== 'NOASSERTION') parts.push(escapeHtml(lic));
+      if (repo.language) parts.push(escapeHtml(repo.language));
+      if (typeof repo.stargazers_count === 'number' && repo.stargazers_count > 0) parts.push('★ ' + repo.stargazers_count);
       if (repo.pushed_at) {
         const d = new Date(repo.pushed_at);
-        if (!isNaN(d)) parts.push((currentLang === 'tr' ? 'güncellendi ' : 'updated ') + d.toLocaleDateString(locale, { month: 'short', year: 'numeric' }));
+        if (!isNaN(d)) {
+          const datePart = (currentLang === 'tr' ? 'güncellendi ' : 'updated ') + d.toLocaleDateString(locale, { month: 'short', year: 'numeric' });
+          parts.push('<span class="repo-meta-date">' + escapeHtml(datePart) + '</span>');
+        }
       }
-      if (parts.length) el.textContent = parts.join(' · ');
+      if (parts.length) el.innerHTML = parts.join(' · ');
     });
   }
   (async () => {
