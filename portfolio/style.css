@@ -138,7 +138,8 @@
 
   @keyframes menuIn { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
   @media (max-width: 720px) {
-    .menu-btn { display: inline-flex; }
+    .menu-btn { display: inline-flex; border: 0; background: transparent; }
+    .menu-btn:hover { background: var(--accent-soft); border-color: transparent; }
     .nav-right { position: relative; }
     .nav-links {
       display: none; flex-direction: column; gap: 2px; align-items: stretch;
@@ -149,7 +150,13 @@
     }
     .nav-right.open .nav-links { display: flex; animation: menuIn .2s ease both; }
     .nav-links .nav-link { display: block; padding: 10px 12px; }
+    .nav-links .nav-controls {
+      display: flex; align-items: center; gap: 6px;
+      margin-top: 6px; padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
   }
+  .nav-controls { display: flex; align-items: center; gap: 6px; }
   @media (max-width: 380px) {
     .nav-right { gap: 4px; }
   }
@@ -218,6 +225,7 @@
     transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
   }
   .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--accent-line); }
+  .card:focus-within { border-color: var(--accent-line); }
   .card:active { transform: translateY(-1px) scale(.995); }
   .card-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0a0b0e; border-bottom: 1px solid var(--line); }
   .card-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
@@ -236,21 +244,24 @@
   .card .kind { margin: 2px 0 0; color: var(--muted); font-size: .86rem; }
   .card .desc { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
   .card .card-meta { margin: 0; color: var(--muted); font-size: .78rem; font-family: var(--mono); letter-spacing: .01em; }
+  .repo-meta-date { white-space: nowrap; display: inline-block; }
   .card .desc strong { color: var(--text); font-weight: 600; }
   .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
   .card-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .text-link { display: inline-flex; align-items: center; gap: 4px; font-size: .88rem; color: var(--muted); transition: color .2s ease; }
+  .text-link { display: inline-flex; align-items: center; gap: 4px; font-size: .88rem; color: var(--muted); transition: color .2s ease; white-space: nowrap; }
   .text-link:hover { color: var(--accent); }
   .text-link svg { width: 13px; height: 13px; }
   .details-btn {
-    display: inline-flex; align-items: center; gap: 6px;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
     padding: 7px 13px; border-radius: 8px; font-size: .86rem; font-weight: 600;
     background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line);
     transition: background-color .2s ease, color .2s ease;
   }
   .details-btn:hover { background: var(--accent); color: #081120; }
   :root.light .details-btn:hover { color: #fff; }
-  .details-btn svg { width: 13px; height: 13px; }
+  .details-btn svg { width: 13px; height: 13px; transition: transform 200ms ease; }
+  .cta-row .btn svg { transition: transform 200ms ease; }
+  .cta-row .btn:hover svg, .details-btn:hover svg { transform: translateX(4px); }
 
   /* ---- terminal block ---- */
   .tui {
@@ -265,6 +276,14 @@
   @media (max-width: 640px) { .tui-panes { grid-template-columns: 1fr; } .tui-insp { border-left: 0 !important; border-top: 1px solid #1f2330; } }
   .tui-list { padding: 6px 0; }
   .tui-row { display: flex; gap: 6px; padding: 2px 10px; white-space: nowrap; overflow: hidden; }
+  .tui.tui-pending .tui-row { opacity: 0; transform: translateY(4px); transition: opacity .25s ease-out, transform .25s ease-out; }
+  .tui.tui-in .tui-row { opacity: 1; transform: none; }
+  .tui.tui-pending .tui-row:nth-child(1) { transition-delay: 0ms; }
+  .tui.tui-pending .tui-row:nth-child(2) { transition-delay: 70ms; }
+  .tui.tui-pending .tui-row:nth-child(3) { transition-delay: 140ms; }
+  .tui.tui-pending .tui-row:nth-child(4) { transition-delay: 210ms; }
+  .tui.tui-pending .tui-row:nth-child(5) { transition-delay: 280ms; }
+  .tui.tui-pending .tui-row:nth-child(6) { transition-delay: 350ms; }
   .tui-row .id { color: #7f8597; }
   .tui-row .host { color: #d7dae3; overflow: hidden; text-overflow: ellipsis; }
   .tui-row.sel { background: #1a1d26; }
@@ -279,6 +298,20 @@
   .tui-insp .k { color: #8fb8ff; }
   .tui-hint { color: #7f8597; margin-left: auto; }
   @media (max-width: 520px) { .tui-hint { display: none; } }
+
+  /* ---- tracelens preview ---- */
+  .tl-preview { display: flex; flex-direction: column; gap: 8px; padding: 10px; width: 100%; }
+  .tl-preview-bar { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding: 6px 8px; border-bottom: 1px solid #1f2330; background: #0e1015; border-radius: 7px 7px 0 0; font-size: .68rem; }
+  .tl-preview-bar b { color: #fff; }
+  .tl-preview-bar .dim { color: #7f8597; }
+  .tl-score { margin-left: auto; color: #e5d06b; font-weight: 700; }
+  .tl-preview-list { padding: 6px 0; display: flex; flex-direction: column; gap: 2px; }
+  .tl-preview-warn { margin-top: 2px; padding: 6px 8px; border-radius: 6px; background: rgba(229, 208, 107, .12); border: 1px solid rgba(229, 208, 107, .35); color: #e5d06b; font-size: .72rem; }
+  .tl-preview-media { display: flex; align-items: stretch; padding: 14px; background: #0a0b0e; }
+  .tl-preview-media .tl-preview { width: 100%; }
+
+  /* ---- oss actions ---- */
+  .oss-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
   /* ---- stack ---- */
   .stack-rows { display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); overflow: hidden; box-shadow: var(--shadow); }
@@ -414,7 +447,7 @@
   .detail-stack-note { color: var(--muted); font-size: .88rem; }
 
   /* ---- reveal ---- */
-  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+  .reveal { opacity: 0; transform: translateY(8px); transition: opacity .3s ease-out, transform .3s ease-out; }
   .reveal.in { opacity: 1; transform: none; }
   .no-js .reveal { opacity: 1; transform: none; }
 
