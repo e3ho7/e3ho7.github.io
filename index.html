@@ -22,7 +22,28 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"e3ho7","url":"https://e3ho7.github.io/","email":"mailto:e3ho7@proton.me","sameAs":["https://github.com/e3ho7"],"knowsAbout":["Security automation","HTTP security","Go","Python","TypeScript"]}
 </script>
-<script>document.documentElement.classList.remove('no-js');</script>
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.remove('no-js');
+  var saved = null;
+  try { saved = localStorage.getItem('e3ho7.lang'); } catch (e) {}
+  var lang = (saved === 'tr' || saved === 'en') ? saved : 'en';
+  if (saved !== 'tr' && saved !== 'en') {
+    var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < prefs.length; i++) {
+      var code = String(prefs[i] || '').toLowerCase();
+      if (code === 'tr' || code.indexOf('tr-') === 0) { lang = 'tr'; break; }
+      if (code === 'en' || code.indexOf('en-') === 0) { lang = 'en'; break; }
+    }
+  }
+  if (lang === 'tr') {
+    d.lang = 'tr';
+    d.classList.add('lang-tr');
+    setTimeout(function () { d.classList.add('lang-ready'); }, 1500);
+  }
+})();
+</script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -256,6 +277,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           e3ho7@proton.me
         </a>
+        <button class="contact-link copy-btn" type="button" id="copyEmail" data-email="e3ho7@proton.me">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <span id="copyEmailLabel" data-i18n="contact.copy">Copy email</span>
+        </button>
+        <span class="sr-only" id="copyStatus" role="status" aria-live="polite"></span>
         <a class="contact-link" href="https://github.com/e3ho7" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.35 1.08 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
           GitHub
@@ -275,6 +301,10 @@
     <span><a href="https://github.com/e3ho7" target="_blank" rel="noopener noreferrer">github.com/e3ho7</a> · <a href="mailto:e3ho7@proton.me">e3ho7@proton.me</a></span>
   </div>
 </footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top" data-i18n-aria="nav.top" data-i18n-title="nav.top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
 
 <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
   <div class="dialog-head">
