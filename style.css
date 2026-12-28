@@ -393,6 +393,30 @@
   .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
   .reveal.in { opacity: 1; transform: none; }
   .no-js .reveal { opacity: 1; transform: none; }
+
+  /* ---- hide English paint on Turkish first visit until translations apply ---- */
+  html.lang-tr:not(.lang-ready) body { opacity: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* ---- active nav link ---- */
+  .nav-link.active { color: var(--accent); background: var(--accent-soft); }
+
+  /* ---- copy email button ---- */
+  .copy-btn.copied { border-color: var(--accent-line); color: var(--accent); background: var(--accent-soft); }
+
+  /* ---- back to top ---- */
+  .to-top {
+    position: fixed; right: 18px; bottom: 18px; z-index: 25;
+    width: 42px; height: 42px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--card); border: 1px solid var(--line); color: var(--muted);
+    box-shadow: var(--shadow);
+    opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s ease, border-color .2s ease, color .2s ease, background-color .2s ease;
+  }
+  .to-top.show { opacity: 1; visibility: visible; transform: none; }
+  .to-top:hover { border-color: var(--accent-line); color: var(--accent); background: var(--accent-soft); }
+  .to-top svg { width: 18px; height: 18px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
