@@ -1,26 +1,79 @@
-  // ---- theme ----
+  // ---- language (EN / TR) ----
+  const I18N = window.E3HO7_I18N || { en: {}, tr: {} };
   const root = document.documentElement;
+  const langSwitch = document.getElementById('langSwitch');
+  const metaDesc = document.querySelector('meta[name="description"]');
+  let currentLang = localStorage.getItem('e3ho7.lang') === 'tr' ? 'tr' : 'en';
+
+  function t(key, fallback) {
+    const dict = I18N[currentLang] || {};
+    if (typeof dict[key] === 'string') return dict[key];
+    if (I18N.en && typeof I18N.en[key] === 'string') return I18N.en[key];
+    return fallback != null ? fallback : '';
+  }
+
+  function applyLanguage(lang, persist) {
+    currentLang = lang === 'tr' ? 'tr' : 'en';
+    root.lang = currentLang;
+    if (persist) localStorage.setItem('e3ho7.lang', currentLang);
+    document.title = t('meta.title', document.title);
+    if (metaDesc) metaDesc.setAttribute('content', t('meta.desc', metaDesc.getAttribute('content')));
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.innerHTML = t(el.dataset.i18n, el.innerHTML); });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria, el.getAttribute('aria-label'))); });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => { el.setAttribute('title', t(el.dataset.i18nTitle, el.getAttribute('title'))); });
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.setAttribute('alt', t(el.dataset.i18nAlt, el.getAttribute('alt'))); });
+    document.querySelectorAll('.lang-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang)));
+    if (langSwitch) langSwitch.setAttribute('data-lang', currentLang);
+    syncMenuLabel();
+    updateDialogMeta();
+    renderRepoMeta();
+  }
+
+  if (langSwitch) {
+    langSwitch.addEventListener('click', (e) => {
+      const btn = e.target.closest('.lang-btn');
+      if (!btn || btn.dataset.lang === currentLang) return;
+      applyLanguage(btn.dataset.lang, true);
+    });
+  }
+
+  // ---- theme ----
   const saved = localStorage.getItem('e3ho7.theme');
   const light = saved === 'light';
   root.classList.toggle('light', light);
+  const themeBtn = document.getElementById('themeBtn');
   const themeColor = document.getElementById('themeColor');
   const syncThemeColor = () => { themeColor.content = root.classList.contains('light') ? '#f5f6f8' : '#0b0c0f'; };
   syncThemeColor();
-  document.getElementById('themeBtn').addEventListener('click', () => {
+  themeBtn.addEventListener('click', () => {
     const nowLight = !root.classList.contains('light');
     root.classList.toggle('light', nowLight);
     localStorage.setItem('e3ho7.theme', nowLight ? 'light' : 'dark');
     syncThemeColor();
+    themeBtn.classList.remove('pop');
+    void themeBtn.offsetWidth;
+    themeBtn.classList.add('pop');
   });
+  themeBtn.addEventListener('animationend', () => themeBtn.classList.remove('pop'));
 
   // ---- mobile menu ----
   const navRight = document.getElementById('navRight');
   const menuBtn = document.getElementById('menuBtn');
-  const closeMenu = () => { navRight.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+  function syncMenuLabel() {
+    const open = navRight.classList.contains('open');
+    menuBtn.setAttribute('aria-label', t(open ? 'nav.menuClose' : 'nav.menuOpen', open ? 'Close menu' : 'Open menu'));
+  }
+  const closeMenu = () => {
+    if (!navRight.classList.contains('open')) return;
+    navRight.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    syncMenuLabel();
+  };
   menuBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     const open = navRight.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    syncMenuLabel();
   });
   document.getElementById('navLinks').addEventListener('click', (e) => {
     if (e.target.classList.contains('nav-link')) closeMenu();
@@ -58,15 +111,23 @@
     wireveil: { name: 'WireVeil', kind: 'Terminal MITM HTTP/HTTPS proxy in Go', icon: 'WV', template: 'detail-wireveil' }
   };
   let lastTrigger = null;
+  let activeProject = null;
+  function updateDialogMeta() {
+    if (!activeProject) return;
+    const project = projects[activeProject];
+    if (!project) return;
+    dialogTitle.textContent = t('project.' + activeProject + '.name', project.name);
+    dialogKind.textContent = t('project.' + activeProject + '.kind', project.kind);
+  }
   function openProject(key, trigger) {
     const project = projects[key];
     if (!project || !dialog || typeof dialog.showModal !== 'function') return;
     const template = document.getElementById(project.template);
     if (!template) return;
     lastTrigger = trigger || null;
-    dialogTitle.textContent = project.name;
-    dialogKind.textContent = project.kind;
+    activeProject = key;
     dialogIcon.textContent = project.icon;
+    updateDialogMeta();
     dialogBody.replaceChildren(template.content.cloneNode(true));
     dialog.showModal();
     dialog.scrollTop = 0;
@@ -77,6 +138,7 @@
   }
   dialog.addEventListener('close', () => {
     document.body.style.overflow = '';
+    activeProject = null;
     if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
     lastTrigger = null;
   });
@@ -93,6 +155,22 @@
   });
 
   // ---- live GitHub repo metadata (static fallback stays on failure) ----
+  const repoMeta = {};
+  function renderRepoMeta() {
+    const locale = currentLang === 'tr' ? 'tr-TR' : 'en-US';
+    document.querySelectorAll('[data-repo-meta]').forEach((el) => {
+      const repo = repoMeta[el.dataset.repoMeta];
+      if (!repo) return;
+      const parts = [];
+      if (repo.language) parts.push(repo.language);
+      if (typeof repo.stargazers_count === 'number') parts.push('★ ' + repo.stargazers_count);
+      if (repo.pushed_at) {
+        const d = new Date(repo.pushed_at);
+        if (!isNaN(d)) parts.push((currentLang === 'tr' ? 'güncellendi ' : 'updated ') + d.toLocaleDateString(locale, { month: 'short', year: 'numeric' }));
+      }
+      if (parts.length) el.textContent = parts.join(' · ');
+    });
+  }
   (async () => {
     const metas = document.querySelectorAll('[data-repo-meta]');
     await Promise.all(Array.from(metas).map(async (el) => {
@@ -102,14 +180,13 @@
         if (!res.ok) return;
         const repo = await res.json();
         if (!repo || repo.full_name !== 'e3ho7/' + name) return;
-        const parts = [];
-        if (repo.language) parts.push(repo.language);
-        if (typeof repo.stargazers_count === 'number') parts.push('★ ' + repo.stargazers_count);
-        if (repo.pushed_at) {
-          const d = new Date(repo.pushed_at);
-          if (!isNaN(d)) parts.push('updated ' + d.toLocaleDateString('en', { month: 'short', year: 'numeric' }));
-        }
-        if (parts.length) el.textContent = parts.join(' · ');
+        repoMeta[name] = repo;
+        renderRepoMeta();
       } catch { /* keep static fallback */ }
     }));
   })();
+
+  // ---- apply language on load and again after project templates arrive ----
+  applyLanguage(currentLang, false);
+  const detailsReady = window.__detailsReady || Promise.resolve();
+  detailsReady.then(() => applyLanguage(currentLang, false));
