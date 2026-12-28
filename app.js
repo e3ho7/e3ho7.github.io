@@ -1,5 +1,10 @@
   // ---- language (EN / TR) ----
   const I18N = window.E3HO7_I18N || { en: {}, tr: {} };
+  // UI strings for controls added to the page shell (back-to-top, copy email)
+  const UI_EXTRA = {
+    en: { 'nav.top': 'Back to top', 'contact.copy': 'Copy email', 'contact.copied': 'Copied' },
+    tr: { 'nav.top': 'Yukarı dön', 'contact.copy': 'E-postayı kopyala', 'contact.copied': 'Kopyalandı' }
+  };
   const root = document.documentElement;
   const langSwitch = document.getElementById('langSwitch');
   const metaDesc = document.querySelector('meta[name="description"]');
@@ -16,6 +21,8 @@
   let currentLang = (savedLang === 'tr' || savedLang === 'en') ? savedLang : detectLang();
 
   function t(key, fallback) {
+    const extra = UI_EXTRA[currentLang] || {};
+    if (typeof extra[key] === 'string') return extra[key];
     const dict = I18N[currentLang] || {};
     if (typeof dict[key] === 'string') return dict[key];
     if (I18N.en && typeof I18N.en[key] === 'string') return I18N.en[key];
@@ -32,6 +39,7 @@
   function applyLanguage(lang, persist) {
     currentLang = lang === 'tr' ? 'tr' : 'en';
     root.lang = currentLang;
+    root.classList.toggle('lang-tr', currentLang === 'tr');
     if (persist) localStorage.setItem('e3ho7.lang', currentLang);
     document.title = t('meta.title', document.title);
     if (metaDesc) metaDesc.setAttribute('content', t('meta.desc', metaDesc.getAttribute('content')));
@@ -42,6 +50,7 @@
     syncMenuLabel();
     updateDialogMeta();
     renderRepoMeta();
+    root.classList.add('lang-ready');
   }
 
   if (langSwitch) {
@@ -101,6 +110,86 @@
   const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
   onScroll();
   addEventListener('scroll', onScroll, { passive: true });
+
+  // ---- active nav link (scroll spy) ----
+  const navLinkEls = Array.from(document.querySelectorAll('.nav-link'));
+  const spySections = navLinkEls.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  let spyQueued = false;
+  function updateActiveNav() {
+    spyQueued = false;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const marker = window.scrollY + Math.min(window.innerHeight * 0.4, 320);
+    let activeId = spySections.length ? spySections[0].id : null;
+    if (atBottom && spySections.length) {
+      activeId = spySections[spySections.length - 1].id;
+    } else {
+      for (const sec of spySections) {
+        if (sec.offsetTop <= marker) activeId = sec.id; else break;
+      }
+    }
+    navLinkEls.forEach((a) => {
+      const on = a.getAttribute('href') === '#' + activeId;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  }
+  const queueActiveNav = () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(updateActiveNav); } };
+  addEventListener('scroll', queueActiveNav, { passive: true });
+  addEventListener('resize', queueActiveNav);
+  updateActiveNav();
+
+  // ---- back to top ----
+  const toTop = document.getElementById('toTop');
+  if (toTop) {
+    const onTopScroll = () => toTop.classList.toggle('show', window.scrollY > 600);
+    onTopScroll();
+    addEventListener('scroll', onTopScroll, { passive: true });
+    toTop.addEventListener('click', () => {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      const brand = document.querySelector('.brand');
+      if (brand) brand.focus({ preventScroll: true });
+    });
+  }
+
+  // ---- copy email ----
+  const copyBtn = document.getElementById('copyEmail');
+  if (copyBtn) {
+    const copyLabel = document.getElementById('copyEmailLabel');
+    const copyStatus = document.getElementById('copyStatus');
+    let copyTimer = null;
+    const showCopied = () => {
+      copyBtn.classList.add('copied');
+      const msg = t('contact.copied', 'Copied');
+      if (copyLabel) copyLabel.textContent = msg;
+      if (copyStatus) copyStatus.textContent = msg;
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyBtn.classList.remove('copied');
+        if (copyLabel) copyLabel.textContent = t('contact.copy', 'Copy email');
+        if (copyStatus) copyStatus.textContent = '';
+      }, 2000);
+    };
+    copyBtn.addEventListener('click', async () => {
+      const text = copyBtn.dataset.email || 'e3ho7@proton.me';
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); ok = true; }
+      } catch (e) { ok = false; }
+      if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        ta.remove();
+      }
+      if (ok) showCopied();
+    });
+  }
 
   // ---- scroll reveal ----
   const items = document.querySelectorAll('.reveal');

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 · Page not found · e3ho7</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" id="themeColor" content="#0b0c0f">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.remove('no-js');
+  try { if (localStorage.getItem('e3ho7.theme') === 'light') d.classList.add('light'); } catch (e) {}
+  try { if (d.classList.contains('light')) document.getElementById('themeColor').content = '#f5f6f8'; } catch (e) {}
+  var saved = null;
+  try { saved = localStorage.getItem('e3ho7.lang'); } catch (e) {}
+  var lang = (saved === 'tr' || saved === 'en') ? saved : 'en';
+  if (saved !== 'tr' && saved !== 'en') {
+    var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < prefs.length; i++) {
+      var code = String(prefs[i] || '').toLowerCase();
+      if (code === 'tr' || code.indexOf('tr-') === 0) { lang = 'tr'; break; }
+      if (code === 'en' || code.indexOf('en-') === 0) { lang = 'en'; break; }
+    }
+  }
+  d.lang = lang;
+  window.__lang = lang;
+})();
+</script>
+<link rel="stylesheet" href="/style.css">
+<style>
+  .notfound { min-height: calc(100vh - 64px - 96px); display: flex; flex-direction: column; justify-content: center; padding: 88px 0; }
+  .notfound .code404 { font-family: var(--mono); font-size: clamp(3.2rem, 12vw, 5.6rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--accent); margin: 0 0 14px; }
+  .notfound h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.15; letter-spacing: -.03em; margin: 0 0 12px; }
+  .notfound .lead { margin: 0 0 28px; }
+  .i18n-tr { display: none; }
+  html[lang="tr"] .i18n-en { display: none; }
+  html[lang="tr"] .i18n-tr { display: block; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="e3ho7 home">e3ho7<span>.</span></a>
+    <div class="nav-right">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language" data-lang="en">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false" aria-label="Türkçe">TR</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap notfound" id="main">
+  <p class="code404" aria-hidden="true">404</p>
+  <div class="i18n-en" lang="en">
+    <h1>Page not found</h1>
+    <p class="lead">This address does not exist on e3ho7.github.io. Check the link, or go back to the home page.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="/">
+        <span>Go home</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn" href="https://github.com/e3ho7" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+  <div class="i18n-tr" lang="tr">
+    <h1>Sayfa bulunamadı</h1>
+    <p class="lead">Bu adres e3ho7.github.io üzerinde yok. Bağlantıyı kontrol et veya ana sayfaya dön.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="/">
+        <span>Ana sayfaya dön</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn" href="https://github.com/e3ho7" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 e3ho7</span>
+    <span><a href="https://github.com/e3ho7" target="_blank" rel="noopener noreferrer">github.com/e3ho7</a> · <a href="mailto:e3ho7@proton.me">e3ho7@proton.me</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var d = document.documentElement;
+  var sw = document.getElementById('langSwitch');
+  function sync(lang) {
+    d.lang = lang;
+    document.title = lang === 'tr' ? '404 · Sayfa bulunamadı · e3ho7' : '404 · Page not found · e3ho7';
+    sw.setAttribute('data-lang', lang);
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+  }
+  sync(window.__lang || d.lang);
+  sw.addEventListener('click', function (e) {
+    var b = e.target.closest('.lang-btn');
+    if (!b || b.dataset.lang === d.lang) return;
+    try { localStorage.setItem('e3ho7.lang', b.dataset.lang); } catch (err) {}
+    sync(b.dataset.lang);
+  });
+})();
+</script>
+</body>
+</html>
