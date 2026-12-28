@@ -205,4 +205,3 @@
   applyLanguage(currentLang, false);
   const detailsReady = window.__detailsReady || Promise.resolve();
   detailsReady.then(() => applyLanguage(currentLang, false));
-}
