@@ -2,8 +2,30 @@
   const I18N = window.E3HO7_I18N || { en: {}, tr: {} };
   // UI strings for controls added to the page shell (back-to-top, copy email)
   const UI_EXTRA = {
-    en: { 'nav.top': 'Back to top', 'contact.copy': 'Copy email', 'contact.copied': 'Copied' },
-    tr: { 'nav.top': 'Yukarı dön', 'contact.copy': 'E-postayı kopyala', 'contact.copied': 'Kopyalandı' }
+    en: {
+      'nav.top': 'Back to top', 'contact.copy': 'Copy email', 'contact.copied': 'Copied',
+      'card.metaTL': 'Open source · TypeScript', 'card.metaWV': 'Open source · Go',
+      'workflow.h': 'Workflow',
+      'workflow.sub': 'How the two tools connect, from a real capture to an audit.',
+      'workflow.s1': 'Capture the traffic',
+      'workflow.d1': 'WireVeil records HTTP/HTTPS requests in the terminal as you browse, then exports them as HAR 1.2.',
+      'workflow.s2': 'Read it in the browser',
+      'workflow.d2': 'TraceLens opens that HAR locally: requests, headers, payloads, responses. No upload, no backend.',
+      'workflow.s3': 'Audit and harden',
+      'workflow.d3': 'The security audit lists findings with masked evidence and a one-line fix. WireVeil replays and diffs the same requests.'
+    },
+    tr: {
+      'nav.top': 'Yukarı dön', 'contact.copy': 'E-postayı kopyala', 'contact.copied': 'Kopyalandı',
+      'card.metaTL': 'Açık kaynak · TypeScript', 'card.metaWV': 'Açık kaynak · Go',
+      'workflow.h': 'İş Akışı',
+      'workflow.sub': 'İki aracın gerçek bir yakalamadan denetime nasıl bağlandığı.',
+      'workflow.s1': 'Trafiği yakala',
+      'workflow.d1': 'WireVeil, gezinirken HTTP/HTTPS isteklerini terminalde kaydeder ve HAR 1.2 olarak dışa aktarır.',
+      'workflow.s2': 'Tarayıcıda oku',
+      'workflow.d2': 'TraceLens bu HAR dosyasını yerelde açar: istekler, başlıklar, yükler, yanıtlar. Yükleme yok, sunucu yok.',
+      'workflow.s3': 'Denetle ve sağlamlaştır',
+      'workflow.d3': 'Güvenlik denetimi bulguları maskeli kanıt ve tek satırlık çözümle listeler. WireVeil aynı istekleri yeniden oynatır ve karşılaştırır.'
+    }
   };
   const root = document.documentElement;
   const langSwitch = document.getElementById('langSwitch');
@@ -266,6 +288,8 @@
       const repo = repoMeta[el.dataset.repoMeta];
       if (!repo) return;
       const parts = [];
+      const lic = repo.license && (repo.license.spdx_id || repo.license.name);
+      if (lic && lic !== 'NOASSERTION') parts.push(lic);
       if (repo.language) parts.push(repo.language);
       if (typeof repo.stargazers_count === 'number') parts.push('★ ' + repo.stargazers_count);
       if (repo.pushed_at) {
